@@ -1,0 +1,20 @@
+# sources.yml : tells dbt where the Bronze tables are.
+# dbt does not build these. They are loaded by COPY INTO, Snowpipe and the OneLake stage.
+
+version: 2
+
+sources:
+  - name: bronze
+    database: RETAIL_BRONZE
+    schema: RAW
+    tables:
+      - name: customers_raw
+      - name: products_raw
+      - name: stores_raw
+      - name: sales_raw
+        config:
+          loaded_at_field: _loaded_at
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 48, period: hour}
+      - name: promotions_raw
