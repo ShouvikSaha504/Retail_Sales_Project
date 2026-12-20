@@ -11,6 +11,10 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
+clean-targets:
+  - "targets"
+  - "dbt_packages"
+
 vars:
   database_prefix: RETAIL           # the macro builds database names from this: RETAIL_SILVER, RETAIL_GOLD
 
@@ -24,3 +28,13 @@ models:
       +database: gold               # the macro turns this into RETAIL_GOLD
       +schema: mart
       +materialized: table          # Gold models are tables
+      +persist_docs: 
+        relation: true
+        columns: true
+  
+# Small CSV lookup loaded with dbt seed
+seeds:
+  retail_dbt:
+      +database: silver             
+      +schema: clean
+

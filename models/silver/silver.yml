@@ -1,0 +1,31 @@
+# silver.yml : descriptions and tests for the Silver models
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer, cleaned.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_stores
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+  - name: stg_sales
+    description: One row per sale. Duplicates and zero-quantity lines removed.
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['STORE', 'ONLINE']
+  - name: stg_promotions
+    columns:
+      - name: promo_id
+        data_tests: [unique, not_null]
