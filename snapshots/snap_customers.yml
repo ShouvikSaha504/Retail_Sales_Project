@@ -1,0 +1,10 @@
+snapshots:
+  - name: snap_customers
+    relation: ref('stg_customer')
+    description: History of every change to a customer's tier, city or email (SCD type 2).
+    config:
+      database: silver # RETAIL_SILVER, through our macro
+      schema: clean
+      unique_key: customer_id # how dbt recognises the same customer between runs
+      strategy: check # compare the columns below to spot a change
+      check_cols: [loyalty_tier, city, email]
